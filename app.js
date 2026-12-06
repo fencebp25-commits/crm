@@ -1,6 +1,6 @@
 // 1) Create a Supabase project and paste its Project URL and anon/public key below.
 // Never put a Supabase service_role key in browser code.
-const SUPABASE_URL = "pmddwuagymwgwwunppid";
+const SUPABASE_URL = "https://pmddwuagymwgwwunppid.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_as7CeJPc9BNZJ9la9WjgRA_6bdjgqvj";
 
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
