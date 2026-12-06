@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Daily Follow-up Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PERSONAL WORKSPACE</p>
+        <h1>Daily Follow-up Planner</h1>
+        <p class="sub">Keep every customer conversation on track.</p>
+      </div>
+      <button id="logoutBtn" class="btn btn-quiet hidden">Log out</button>
+    </header>
+
+    <section id="setupNotice" class="notice hidden">
+      <strong>One-time setup required</strong>
+      <p>Add your Supabase project URL and anon key in <code>app.js</code>, then follow the README instructions to create the database.</p>
+    </section>
+
+    <section id="authPanel" class="panel auth-panel">
+      <div class="tabs">
+        <button class="tab active" data-auth="signin">Sign in</button>
+        <button class="tab" data-auth="signup">Create account</button>
+      </div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="muted">Sign in to access your saved follow-up tasks.</p>
+      <form id="authForm">
+        <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+        <button class="btn btn-primary full" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <div class="welcome-row">
+        <div><p class="eyebrow">YOUR DAILY OVERVIEW</p><h2 id="todayLabel">Today</h2></div>
+        <div class="date-chip" id="dateChip"></div>
+      </div>
+
+      <div class="stats">
+        <article class="stat"><span>Total due</span><strong id="totalCount">0</strong></article>
+        <article class="stat"><span>Completed</span><strong id="doneCount">0</strong></article>
+        <article class="stat"><span>Pending</span><strong id="pendingCount">0</strong></article>
+        <article class="stat"><span>Carried forward</span><strong id="overdueCount">0</strong></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel form-panel">
+          <div class="section-heading"><div><p class="eyebrow">QUICK ENTRY</p><h2 id="formTitle">Add a follow-up</h2></div></div>
+          <form id="taskForm">
+            <input type="hidden" id="taskId">
+            <label>Client name<input id="clientName" required maxlength="100" placeholder="e.g. Arun"></label>
+            <label>Mobile number <span class="optional">optional</span><input id="mobile" type="tel" maxlength="25" placeholder="e.g. 9876543210"></label>
+            <label>Follow-up task<input id="taskTitle" required maxlength="160" placeholder="e.g. Discuss QR onboarding"></label>
+            <div class="two-col">
+              <label>Follow-up date<input id="dueDate" type="date" required></label>
+              <label>Time <span class="optional">optional</span><input id="dueTime" type="time"></label>
+            </div>
+            <label>Remarks <span class="optional">optional</span><textarea id="remarks" rows="3" maxlength="2000" placeholder="Add details or call notes..."></textarea></label>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="saveBtn" type="submit">Save task</button>
+              <button class="btn btn-quiet hidden" id="cancelEdit" type="button">Cancel</button>
+            </div>
+            <p id="taskMessage" class="message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="list-head">
+            <div><p class="eyebrow">YOUR WORK QUEUE</p><h2>Follow-ups</h2></div>
+            <select id="filterSelect" aria-label="Filter tasks">
+              <option value="active">Pending + overdue</option>
+              <option value="all">All tasks</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div id="taskList" class="task-list"></div>
+          <div id="emptyState" class="empty hidden">
+            <div class="empty-icon">✓</div><h3>You're all caught up</h3><p>Add a follow-up to get started.</p>
+          </div>
+        </section>
+      </div>
+      <p class="privacy-note">Your tasks are private to your account. Sign out when using a shared device.</p>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
